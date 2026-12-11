@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "PriceWatchdog \u2014 Price Drop & Restock Tracker",
+  "version": "1.0.0",
+  "description": "Watch any product page across stores with local price-history sparklines and target drop alerts.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "PriceWatchdog"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

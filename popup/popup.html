@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>PriceWatchdog</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div><h1>PriceWatchdog</h1><span class="sub">Universal Price &amp; Restock Tracker</span></div>
+      </div>
+      <div class="row" style="gap:6px">
+        <select class="input" id="intervalSelect" title="Check interval" style="width:auto;padding:5px 8px;font-size:11px">
+          <option value="60">1h</option>
+          <option value="360" selected>6h</option>
+          <option value="720">12h</option>
+          <option value="1440">24h</option>
+        </select>
+        <button class="btn" id="checkBtn">Check All</button>
+      </div>
+    </header>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Watch Product Page</span>
+        <span class="pill muted" id="stockBadge" style="display:none"></span>
+      </div>
+      <input class="input" id="pTitle" placeholder="Product name">
+      <input class="input" id="pUrl" placeholder="https://store.example/product">
+      <div class="row">
+        <input class="input" id="pCurr" value="$" style="width:46px;text-align:center" title="Currency">
+        <input class="input" id="pPrice" type="number" step="0.01" placeholder="Current">
+        <input class="input" id="pTarget" type="number" step="0.01" placeholder="Target">
+        <button class="btn btn-primary" id="addBtn">Watch</button>
+      </div>
+      <label class="row" style="justify-content:flex-start;gap:6px;font-size:11.5px;color:var(--muted);cursor:pointer">
+        <input type="checkbox" id="pRestock" checked>
+        <span>Alert me when out-of-stock item restocks</span>
+      </label>
+    </section>
+
+    <div class="list" id="watchList" style="max-height:220px"></div>
+
+    <footer class="footer" style="flex-wrap:wrap;gap:6px">
+      <span id="footerInfo">Checks every 6h · Zero Affiliates</span>
+      <div class="row" style="gap:4px">
+        <button class="btn btn-ghost" id="clearHistBtn" title="Reset price history points">Clear History</button>
+        <button class="btn btn-ghost" id="clearAllBtn" title="Clear entire watchlist">Clear All</button>
+        <button class="btn btn-ghost" id="expJsonBtn">JSON</button>
+        <button class="btn btn-ghost" id="expBtn">CSV</button>
+      </div>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
