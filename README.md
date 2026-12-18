@@ -6,6 +6,16 @@
 
 ![PriceWatchdog Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Auto-Detected Product Price | 2. Tracked Price Watchlist |
+| :---: | :---: |
+| ![1. Auto-Detected Product Price](docs/01-overview.png)<br>_Reads Schema.org / Open Graph price directly from product pages._ | ![2. Tracked Price Watchlist](docs/02-action.png)<br>_Stores items locally with target drop alerts & timestamp history._ |
+
+| 3. Live Recheck & Exports | 4. Item Cleanup & Reset |
+| :---: | :---: |
+| ![3. Live Recheck & Exports](docs/03-controls.png)<br>_Checks live store prices directly inside Chrome and exports CSV/JSON._ | ![4. Item Cleanup & Reset](docs/04-result.png)<br>_Remove watched products cleanly anytime._ |
+
 ## Overview
 Watch any product page across stores with local price-history sparklines and target drop alerts. Built using `Toolbar Action Popup, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -56,6 +66,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
